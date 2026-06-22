@@ -1,0 +1,28 @@
+# Segredos — nunca versionar
+.env
+*.env
+!.env_sample
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Artefatos gerados pelo workflow
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Banco de estado do workflow (SqliteDb)
+*.db
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

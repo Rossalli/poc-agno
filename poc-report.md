@@ -2,7 +2,7 @@
 
 ## 1. O que é esta POC
 
-Demonstra como usar o framework [Agno](https://github.com/agno-agi/agno) para construir um **workflow agêntico de SDD** (Software Design Document) com revisão humana. A partir de dois inputs — uma história de produto e uma constituição de projeto —, o pipeline gera um conjunto encadeado de artefatos Markdown, pausando para aprovação humana nos pontos críticos.
+Demonstra como usar o framework [Agno](https://github.com/agno-agi/agno) para construir um **workflow agêntico de SDD** com revisão humana. A partir de dois inputs — uma história de produto e uma constituição de projeto —, o pipeline gera um conjunto encadeado de artefatos Markdown, pausando para aprovação humana nos pontos críticos.
 
 O objetivo **não é** produzir o melhor SDD possível, e sim entender, num contexto realista, se e como o Agno resolve:
 

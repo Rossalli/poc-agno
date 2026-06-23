@@ -1,7 +1,7 @@
 # DEFINE — Plataforma de Workflows SDD
 
 > Fase 1 (Define) do workflow AgentSpec · derivado de `BRAINSTORM_SDD_PLATFORM.md`
-> Data: 2026-06-23 · Status: pronto para `/design` · **Clarity Score: 14/15**
+> Data: 2026-06-23 · Status: ✅ **Shipped** (arquivado 2026-06-23) · **Clarity Score: 15/15**
 
 ---
 

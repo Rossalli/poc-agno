@@ -1,7 +1,7 @@
 # DESIGN — Plataforma de Workflows SDD
 
 > Fase 2 (Design) do workflow AgentSpec · derivado de `DEFINE_SDD_PLATFORM.md`
-> Data: 2026-06-23 · **Versão: v2** · Status: pronto para `/build`
+> Data: 2026-06-23 · **Versão: v2** · Status: ✅ **Shipped** (arquivado 2026-06-23)
 >
 > **Changelog v2 (pós self-review):** ADR-9 (resolução de alias *late-bound* por local de execução, H1)
 > e ADR-10 (política não-interativa via `interaction`, H2); nova §4.1 (modelo de iterações e custo, M1);

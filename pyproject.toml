@@ -1,0 +1,36 @@
+[project]
+name = "sdd-platform"
+version = "0.1.0"
+description = "Plataforma de workflows SDD: workflow-as-data sobre Agno"
+requires-python = ">=3.11"
+dependencies = [
+    "agno>=2.6",
+    "anthropic",
+    "openai",
+    "pydantic>=2",
+    "jsonschema>=4",
+    "fastapi",
+    "httpx",
+    "typer",
+    "python-dotenv",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+sdd = "sdd_cli.main:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["packages"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["packages"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+# E501: comprimento de linha tratado pelo formatter; UP042: `str, Enum` é intencional (acesso a .value)
+ignore = ["E501", "UP042"]

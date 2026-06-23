@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sdd-platform/schemas/workflow.schema.json",
+  "title": "SDD Workflow",
+  "type": "object",
+  "required": ["schema_version", "kind", "name", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "kind": { "type": "string", "const": "workflow" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "interaction": { "$ref": "#/$defs/interaction" },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": { "type": "array", "items": { "type": "string" } },
+        "min_context_tokens": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "per_call": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_context_tokens": { "type": "integer", "minimum": 0 },
+            "max_output_tokens": { "type": "integer", "minimum": 0 },
+            "on_exceed": { "$ref": "#/$defs/on_exceed" }
+          }
+        },
+        "per_step": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_iterations": { "type": "integer", "minimum": 1 },
+            "max_cost_usd": { "type": "number", "minimum": 0 },
+            "on_exceed": { "$ref": "#/$defs/on_exceed" }
+          }
+        },
+        "per_run": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_cost_usd": { "type": "number", "minimum": 0 },
+            "on_exceed": { "$ref": "#/$defs/on_exceed" }
+          }
+        }
+      }
+    },
+    "inputs": { "type": "object" },
+    "sensitive_inputs": { "type": "object" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/step" }
+    }
+  },
+  "$defs": {
+    "on_exceed": { "enum": ["warning", "pause-confirm", "stop"] },
+    "interaction": { "enum": ["ask", "auto", "fail"] },
+    "gate": {
+      "oneOf": [
+        { "enum": ["none", "hma"] },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "enum": ["none", "review"] },
+            "on_reject": { "enum": ["retry", "skip", "cancel"] },
+            "max_retries": { "type": "integer", "minimum": 0 }
+          }
+        }
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "on_fail": { "enum": ["pause", "retry", "warning"] },
+        "max_retries": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "execution", "outputs"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "prompt": { "type": "string" },
+        "execution": { "enum": ["local", "engine"] },
+        "gate": { "$ref": "#/$defs/gate" },
+        "interaction": { "$ref": "#/$defs/interaction" },
+        "uses": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "skills": { "type": "array", "items": { "type": "string" } },
+            "mcps": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string" },
+            "extended_thinking": { "type": "boolean" },
+            "effort": { "enum": ["low", "medium", "high"] }
+          }
+        },
+        "inputs": { "type": "array", "items": { "type": "string" } },
+        "outputs": { "type": "array", "items": { "type": "string" } },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } }
+      }
+    }
+  }
+}

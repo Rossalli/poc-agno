@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "workflow",
+  "name": "sdd-padrao",
+  "version": "1.0.0",
+  "description": "Workflow padrão de Spec-Driven Development (paridade com a POC, 100% local)",
+  "interaction": "ask",
+  "requirements": {
+    "capabilities": ["tool_use"],
+    "min_context_tokens": 0
+  },
+  "limits": {
+    "per_call": { "max_output_tokens": 16000, "on_exceed": "warning" },
+    "per_step": { "max_iterations": 20, "max_cost_usd": 5, "on_exceed": "warning" },
+    "per_run":  { "max_cost_usd": 20, "on_exceed": "stop" }
+  },
+  "inputs": { "story_id": null, "repo_name": null },
+  "sensitive_inputs": { "token": null },
+  "steps": [
+    {
+      "id": "context",
+      "prompt": "Você coleta e sintetiza o contexto da story em um documento Markdown estruturado.",
+      "execution": "local",
+      "gate": "none",
+      "uses": { "skills": [], "mcps": [] },
+      "model": { "name": "sonnet", "extended_thinking": false, "effort": "high" },
+      "inputs": ["story_id", "repo_name"],
+      "outputs": ["context.md"],
+      "checks": [
+        { "name": "sensitive_content", "on_fail": "warning" },
+        { "name": "language", "on_fail": "retry", "max_retries": 1 }
+      ]
+    },
+    {
+      "id": "spec",
+      "execution": "local",
+      "gate": { "type": "review", "on_reject": "retry", "max_retries": 3 },
+      "uses": { "skills": ["spec-quality"], "mcps": [] },
+      "model": { "name": "opus", "extended_thinking": true, "effort": "high" },
+      "inputs": ["context.md"],
+      "outputs": ["spec.md"],
+      "checks": [
+        { "name": "sensitive_content", "on_fail": "warning" },
+        { "name": "language", "on_fail": "retry", "max_retries": 1 }
+      ]
+    },
+    {
+      "id": "plan",
+      "prompt": "A partir da spec, escreva um plano de implementação em milestones testáveis.",
+      "execution": "local",
+      "gate": { "type": "review", "on_reject": "retry", "max_retries": 3 },
+      "model": { "name": "sonnet", "extended_thinking": false, "effort": "high" },
+      "inputs": ["spec.md"],
+      "outputs": ["plan.md"],
+      "checks": []
+    },
+    {
+      "id": "tasks",
+      "prompt": "Quebre o plano em tasks atômicas como checklist Markdown agrupado por milestone.",
+      "execution": "local",
+      "gate": "none",
+      "model": { "name": "sonnet", "extended_thinking": false, "effort": "high" },
+      "inputs": ["plan.md"],
+      "outputs": ["tasks.md"],
+      "checks": []
+    }
+  ]
+}

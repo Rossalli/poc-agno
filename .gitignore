@@ -21,6 +21,10 @@ __pycache__/
 # Banco de estado do workflow (SqliteDb)
 *.db
 
+# Claude Code — versiona artefatos SDD (.claude/sdd, .claude/agents), ignora config local
+.claude/settings.local.json
+.claude/*.local.json
+
 # Sistema operacional / editores
 .DS_Store
 Thumbs.db

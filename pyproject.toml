@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "sdd-platform"
 version = "0.1.0"
@@ -21,6 +25,12 @@ dev = ["pytest", "ruff"]
 
 [project.scripts]
 sdd = "sdd_cli.main:app"
+
+[tool.setuptools]
+package-dir = { "" = "packages" }
+
+[tool.setuptools.packages.find]
+where = ["packages"]
 
 [tool.pytest.ini_options]
 pythonpath = ["packages"]
